@@ -38,95 +38,15 @@ OPENAI_API_KEY="your-api-key-here"
 ```bash
 npm start
 ```
+## Tech Stack
 
-4. **Optional - Configure via Settings:**
-   - Click the settings icon ⚙️
-   - Enter your OpenAI API key (if not using .env)
-   - Choose your preferred model and assistant style
-   - Save settings
-
-## Development
-
-### Project Structure
-
-```
-clippy-ai/
-├── main.js           # Electron main process
-├── renderer.js       # Renderer process (UI logic)
-├── index.html        # Main HTML structure
-├── styles.css        # Styling
-├── package.json      # Dependencies & scripts
-└── README.md         # This file
-```
-
-### Available Scripts
-
-- `npm start` - Run the app in development mode
-- `npm run dev` - Run with DevTools open
-- `npm run build` - Build for all platforms
-- `npm run build:win` - Build for Windows
-- `npm run build:mac` - Build for macOS
-- `npm run build:linux` - Build for Linux
-
-## Usage Guide
-
-### Basic Chat
-Simply type your question and press Enter or click the send button.
-
-### Commands
-
-**Open Website:**
-- "open google.com"
-- "open website github.com"
-
-**Math Calculations:**
-- "calculate 25 * 4 + 10"
-- "2500 / 12.5"
-
-**Summarize Clipboard:**
-- Click the clipboard icon 📋
-- Or ask "summarize my clipboard"
-
-### Settings
-
-**API Provider:** OpenAI, Anthropic (Claude), or Custom
-**Model:** GPT-3.5 Turbo, GPT-4, GPT-4 Turbo
-**Assistant Style:**
-- Helpful & Professional
-- Friendly & Casual
-- Concise & Direct
-- Creative & Fun
-- Technical Expert
+- **Electron.js** - Desktop app framework
+- **Node.js** - Runtime environment
+- **OpenAI API** - Language model integration
+- **Axios** - HTTP client
+- **electron-store** - Local data persistence
 
 **Theme:** Dark or Light mode
-
-### Keyboard Shortcuts
-
-- `Ctrl+Shift+A` (Windows/Linux) or `Cmd+Shift+A` (Mac) - Toggle visibility
-- `Enter` - Send message
-- `Shift+Enter` - New line in input
-
-## Building for Production
-
-### Windows
-```bash
-npm run build:win
-```
-Output: `dist/Clippy AI Setup.exe`
-
-### macOS
-```bash
-npm run build:mac
-```
-Output: `dist/Clippy AI.dmg`
-
-### Linux
-```bash
-npm run build:linux
-```
-Output: `dist/Clippy AI.AppImage`
-
-## Configuration
 
 ### API Keys
 Your API key is stored locally using `electron-store` and never shared. The storage location:
