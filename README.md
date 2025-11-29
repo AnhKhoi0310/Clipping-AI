@@ -28,14 +28,20 @@ A modern, floating desktop assistant built with Electron.js and powered by LLM A
 npm install
 ```
 
-2. **Run the app:**
+2. **Create .env file:**
+   - Create a `.env` file in the root directory
+   - Add your OpenAI API key:
+```
+OPENAI_API_KEY="your-api-key-here"
+```
+3. **Run the app:**
 ```bash
 npm start
 ```
 
-3. **Configure API Key:**
+4. **Optional - Configure via Settings:**
    - Click the settings icon ⚙️
-   - Enter your OpenAI API key
+   - Enter your OpenAI API key (if not using .env)
    - Choose your preferred model and assistant style
    - Save settings
 
@@ -128,90 +134,3 @@ Your API key is stored locally using `electron-store` and never shared. The stor
 - **macOS:** `~/Library/Application Support/clippy-ai/config.json`
 - **Linux:** `~/.config/clippy-ai/config.json`
 
-### Chat History
-Conversations are saved locally and persist between sessions.
-
-## Customization
-
-### Adding Custom Commands
-
-Edit `renderer.js` and modify the `handleCommands()` function:
-
-```javascript
-async function handleCommands(message) {
-    // Add your custom command logic here
-    if (message.includes('my custom command')) {
-        return { handled: true, response: 'Custom response' };
-    }
-    
-    return { handled: false };
-}
-```
-
-### Styling
-
-Modify `styles.css` to change colors, fonts, and layout. CSS variables are defined in `:root`:
-
-```css
-:root {
-    --bg-primary: #1e1e2e;
-    --accent: #6366f1;
-    /* ... more variables */
-}
-```
-
-## Troubleshooting
-
-### API Key Not Working
-- Ensure you're using the correct API key format
-- Check your OpenAI account has available credits
-- Verify the model name is correct
-
-### Window Not Draggable
-- Make sure you're dragging from the title bar
-- The settings button area is not draggable
-
-### App Not Building
-- Delete `node_modules` and reinstall: `npm install`
-- Clear cache: `npm cache clean --force`
-- Check Node.js version: `node --version` (should be v16+)
-
-## Security Notes
-
-- API keys are stored locally and encrypted by the OS
-- No data is sent to third parties except your chosen LLM provider
-- Chat history is stored locally only
-
-## Tech Stack
-
-- **Electron.js** - Desktop app framework
-- **Node.js** - Runtime environment
-- **OpenAI API** - Language model integration
-- **Axios** - HTTP client
-- **electron-store** - Local data persistence
-
-## License
-
-MIT License - Feel free to use and modify!
-
-## Contributing
-
-Contributions welcome! Please feel free to submit a Pull Request.
-
-## Roadmap
-
-- [ ] Support for more LLM providers (Anthropic, Local models)
-- [ ] Voice input/output
-- [ ] Plugin system for custom commands
-- [ ] Multi-language support
-- [ ] Screen capture and analysis
-- [ ] Integration with productivity tools
-- [ ] Custom hotkeys configuration
-
-## Support
-
-For issues, questions, or suggestions, please open an issue on GitHub.
-
----
-
-Made with ❤️ using Electron.js and AI

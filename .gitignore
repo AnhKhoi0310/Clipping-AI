@@ -6,8 +6,6 @@ dist/
 
 # Environment variables (API keys, secrets)
 .env
-.env.local
-.env.production
 
 # Logs
 *.log
@@ -22,14 +20,5 @@ Thumbs.db
 *.swo
 *~
 
-# Package locks (optional - uncomment if you want to track them)
-package-lock.json
-yarn.lock
-
 # Electron specific
 out/
-
-# IDE
-.vscode/
-.idea/
-*.sublime-*
